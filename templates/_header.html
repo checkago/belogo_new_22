@@ -72,22 +72,134 @@
 .font-fluid {
   font-size: 3vw;
 }
+
+/* Зима в Подмосковье 2026–2027: Брендбук (#cf1f25, 3D-графика со стр. 8, 10, 11) */
+.header-zima-26 {
+    background-color: #cf1f25 !important;
+    background-image: url({% static 'img/pattern_zima_red.svg' %});
+    background-repeat: repeat;
+    background-size: 340px 340px;
+    padding-top: 85px;
+    padding-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+.header-zima-26 .zima-hero-wrapper {
+    position: relative;
+    z-index: 2;
+    padding: 10px 15px 5px;
+}
+.header-zima-26 .zima-3d-main {
+    max-width: 860px;
+    width: 95%;
+    height: auto;
+    filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.35));
+    transition: transform 0.3s ease;
+}
+.header-zima-26 .zima-3d-main:hover {
+    transform: scale(1.015);
+}
+.header-zima-26 .zima-belyi-badge {
+    max-width: 920px;
+    width: 90%;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.header-zima-26 .zima-belyi-badge:hover {
+    transform: scale(1.01);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Декоративные 3D-элементы брендбука со стр. 10 */
+.zima-decor-item {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.35));
+}
+.zima-decor-valenki {
+    left: 2%;
+    bottom: 25px;
+    width: 110px;
+}
+.zima-decor-cup {
+    right: 2%;
+    bottom: 30px;
+    width: 95px;
+}
+.zima-decor-snowman {
+    left: 3%;
+    top: 95px;
+    width: 105px;
+}
+.zima-decor-bird {
+    right: 4%;
+    top: 100px;
+    width: 95px;
+}
+@media (max-width: 1200px) {
+    .zima-decor-item {
+        display: none !important;
+    }
+}
+
+/* Карточки контента */
+.header-zima-26 .card.hoverable {
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28) !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+.header-zima-26 .card.hoverable:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45) !important;
+}
+.header-zima-26 .card.hoverable .card-body,
+.header-zima-26 .card.hoverable .bg-image,
+.header-zima-26 .card.hoverable .mask {
+    background-color: #f5f3ed !important;
+}
+.header-zima-26 .card.hoverable .card-title {
+    color: #1b1a36 !important;
+    font-size: 1.05rem;
+}
+.header-zima-26 .card.hoverable a {
+    color: #1b1a36 !important;
+    text-decoration: none;
+}
+.header-zima-26 .card.hoverable a:hover {
+    color: #cf1f25 !important;
+}
 </style>
-    <section class="bg-light wow fadeIn">
-        <div class="">
-            <div class="streak streak-md streak-photo">
-            <!-- Content -->
-                <div class="card-body text-white text-center py-5 px-5 mb-3 mt-5">
 
-                    <a href="https://www.culture.ru" target="_blank"><img src="{% static 'img/belyi.png' %}" class="img-fluid z-depth-2" /></a>
+    <section class="header-zima-26 wow fadeIn">
+        <!-- 3D-иллюстрации со стр. 10 -->
+        <img src="{% static 'img/zima/snowman_3d.webp' %}" class="zima-decor-item zima-decor-snowman" alt="">
+        <img src="{% static 'img/zima/bullfinch_3d.webp' %}" class="zima-decor-item zima-decor-bird" alt="">
+        <img src="{% static 'img/zima/valenki_3d.webp' %}" class="zima-decor-item zima-decor-valenki" alt="">
+        <img src="{% static 'img/zima/cup_3d.webp' %}" class="zima-decor-item zima-decor-cup" alt="">
 
-                </div>
+        <!-- Top Content / Hero 3D -->
+        <div class="zima-hero-wrapper text-center container">
+            <div class="my-2">
+                <img src="{% static 'img/zima/zima_3d_composition.webp' %}" class="img-fluid zima-3d-main" alt="Зима в Подмосковье">
+            </div>
 
-                <!-- Content -->
-                <div class="container pb-4">
-                      <!--Section: Cards-->
-                  <!--Grid row-->
-                    <div class="row mb-4 wow fadeIn" style="visibility: visible; animation-name: fadeIn;">
+            <div class="my-3">
+                <a href="https://www.culture.ru" target="_blank" rel="noopener">
+                    <img src="{% static 'img/belyi.png' %}" class="img-fluid z-depth-2 zima-belyi-badge" alt="ЦБС им. Андрея Белого">
+                </a>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="container pb-4 position-relative" style="z-index: 2;">
+              <!--Section: Cards-->
+          <!--Grid row-->
+            <div class="row mb-4 wow fadeIn" style="visibility: visible; animation-name: fadeIn;">
 
                   <!--Grid column-->
                   <div class="col-lg-3 col-md-6 mb-4">
@@ -187,8 +299,6 @@
 
                 <!--Section: Cards-->
                 </div>
-            </div>
-        </div>
 
     </section>
 
